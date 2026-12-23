@@ -51,7 +51,7 @@ Person person(Vehicle vehicle) {
 - **How:** Spring sees the `Vehicle` parameter, finds the matching bean, and supplies it when invoking `person(...)`.
 - **When:** use method-parameter injection when one `@Bean` method needs another Spring bean.
 
-Prefer this over manually calling `vehicle()` inside `person()`. It makes the dependency explicit and works clearly even with lite configuration classes. (The original sample's value `"Porch"` may be a typo if you intended `"Porsche"`.)
+Prefer this over manually calling `vehicle()` inside `person()`. It makes the dependency explicit and works clearly even with lite configuration classes. 
 
 ## 3. Dependency Injection (DI) styles — Example 4
 
@@ -217,13 +217,6 @@ public class CoffeeShop {
 
 Without the qualifier, Spring would choose `Espresso` because it is primary. Without either a qualifier or a primary candidate, two `Coffee` beans would make injection ambiguous.
 
-**Config class correction:** in Example 5, use `@Configuration` instead of `@Component` on `ProjectConfig`:
-
-```java
-@Configuration
-@ComponentScan("com.youssef.ex5.beans")
-public class ProjectConfig { }
-```
 
 `@Configuration` communicates that this class supplies Spring configuration. `@ComponentScan` performs the scan. `@Component` is intended for ordinary component classes.
 
