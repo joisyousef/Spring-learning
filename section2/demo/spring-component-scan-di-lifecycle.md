@@ -316,13 +316,6 @@ public String toString() {
 - `System.out.println(engine)` calls `String.valueOf(engine)`, which calls `engine.toString()` when the object is not `null`.
 - It does **not** change the object, serialize it to JSON, or control how Spring manages it.
 
-## 11. Small fixes / things to notice in the course code
-
-- In Example 5, prefer `@Configuration` rather than `@Component` on `ProjectConfig`.
-- In Example 6, if your project targets Java 21, use the standard entry point `public static void main(String[] args)`. `static void main()` is not the normal Java 21 entry point.
-- Keep package declarations aligned with folders (`com.youssef.ex5.beans` → `.../com/youssef/ex5/beans`).
-- Close the context after use (`context.close()`), as the examples do.
-
 ## Quick mental checklist
 
 | Question | Concept |
